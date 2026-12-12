@@ -1,0 +1,46 @@
+{
+  "_id": "000000000000000000000001",
+  "name": "Celigo Error Finder API Connection",
+  "type": "http",
+  "autoRecoverRateLimitErrors": true,
+  "connectionRole": "standard",
+  "createdAt": "2026-12-08T19:10:02.544Z",
+  "enableCsvObjectParsing": true,
+  "enableMicroBatchForOneToMany": true,
+  "http": {
+    "auth": {
+      "type": "token",
+      "token": {
+        "headerName": "Authorization",
+        "location": "header",
+        "paramName": "access_token",
+        "scheme": "Bearer",
+        "token": "******"
+      }
+    },
+    "baseURI": "https://api.integrator.io/v1",
+    "concurrencyLevel": 25,
+    "errorMediaType": "json",
+    "formType": "http",
+    "isRest": false,
+    "mediaType": "json",
+    "successMediaType": "json",
+    "targetConcurrencyLevel": 25,
+    "useNewAuthFailSchema": true
+  },
+  "microServices": {
+    "disableAs2": false,
+    "disableAs2File": false,
+    "disableDataLoaderFile": false,
+    "disableDemandConcurrency": false,
+    "disableEdiServiceFlowRun": false,
+    "disableFtp": false,
+    "disableHttp": false,
+    "disableNetSuiteDistributed": false,
+    "disableNetSuiteProxy": false,
+    "disableNetSuiteWebservices": false,
+    "disableS3": false,
+    "enableDemandConcurrency": false,
+    "disableSalesforce": false
+  }
+}
