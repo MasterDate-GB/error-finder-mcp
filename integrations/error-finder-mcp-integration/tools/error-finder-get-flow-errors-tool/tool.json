@@ -1,0 +1,147 @@
+{
+  "_id": "000000000000000000000003",
+  "name": "Error Finder Get Flow Errors Tool",
+  "_integrationId": "000000000000000000000002",
+  "createdAt": "2026-12-10T15:12:46.344Z",
+  "description": "Returns the open errors of one Celigo flow, grouped by error pattern so thousands of errors collapse into a few problems. Output: flowName, integrationId, whether the flow is disabled, and steps (one per flow step, with stepId as _expOrImpId and numError). Each step with errors has errorGroups: code, pattern, source, count in the sampled page, firstSeen, lastSeen, a full sampleMessage and up to 3 sampleErrorIds. Use the sampleMessage to explain the root cause and recommend a fix. Read-only: never retries or resolves errors. Input: flowId (24-character hex id, from list_flows_with_errors).",
+  "input": {
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "flowId": {
+          "type": "string",
+          "description": "The 24-character hex _id of the flow.",
+          "pattern": "^[a-fA-F0-9]{24}$"
+        }
+      },
+      "required": [
+        "flowId"
+      ]
+    },
+    "schemaMode": "json"
+  },
+  "output": {
+    "mappings": [
+      {
+        "dataType": "string",
+        "extract": "$.flowId",
+        "generate": "flowId",
+        "status": "Active"
+      },
+      {
+        "dataType": "string",
+        "extract": "$.flowName",
+        "generate": "flowName",
+        "status": "Active"
+      },
+      {
+        "dataType": "string",
+        "extract": "$.integrationId",
+        "generate": "integrationId",
+        "status": "Active"
+      },
+      {
+        "dataType": "boolean",
+        "extract": "$.flowDisabled",
+        "generate": "flowDisabled",
+        "status": "Active"
+      },
+      {
+        "buildArrayHelper": [
+          {
+            "extract": "$.steps[*]"
+          }
+        ],
+        "dataType": "objectarray",
+        "generate": "steps",
+        "status": "Active"
+      }
+    ],
+    "schema": {
+      "type": "object",
+      "properties": {
+        "flowDisabled": {
+          "type": "boolean"
+        },
+        "flowId": {
+          "type": "string"
+        },
+        "flowName": {
+          "type": "string"
+        },
+        "integrationId": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "schemaMode": "json"
+  },
+  "routers": [
+    {
+      "name": "Main",
+      "branches": [
+        {
+          "name": "Flow details, step counts, grouped errors",
+          "nextRouterId": "outputRouter",
+          "pageProcessors": [
+            {
+              "type": "export",
+              "_exportId": "000000000000000000000007",
+              "responseMapping": {
+                "fields": [
+                  {
+                    "extract": "data[0].name",
+                    "generate": "flowName"
+                  },
+                  {
+                    "extract": "data[0]._integrationId",
+                    "generate": "integrationId"
+                  },
+                  {
+                    "extract": "data[0].disabled",
+                    "generate": "flowDisabled"
+                  }
+                ],
+                "lists": []
+              }
+            },
+            {
+              "type": "export",
+              "_exportId": "000000000000000000000006",
+              "responseMapping": {
+                "fields": [
+                  {
+                    "extract": "data[0].flowErrors",
+                    "generate": "steps"
+                  }
+                ],
+                "lists": []
+              }
+            },
+            {
+              "type": "export",
+              "_exportId": "000000000000000000000005",
+              "responseMapping": {
+                "fields": [
+                  {
+                    "extract": "data",
+                    "generate": "errorGroups"
+                  }
+                ],
+                "lists": []
+              }
+            }
+          ]
+        }
+      ],
+      "id": "main"
+    }
+  ]
+}
