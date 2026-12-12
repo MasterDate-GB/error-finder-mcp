@@ -1,0 +1,62 @@
+{
+  "_id": "00000000000000000000000b",
+  "name": "Error Finder MCP Server",
+  "_userId": "00000000000000000000000d",
+  "apis": [],
+  "connections": [],
+  "createdAt": "2026-12-10T15:12:54.012Z",
+  "description": "Read-only tools that find open errors across your integrator.io environment so you can explain them and recommend fixes. Call list_flows_with_errors, then get_flow_errors for each flow. Report, per error group: Integration Name, Flow Name, Error, Recommended Fix, and a Confidence statement (High/Medium/Low, with the reason, e.g. sample message is explicit vs. ambiguous). Never retry, resolve or edit anything.",
+  "disabled": false,
+  "enabledItemCount": 2,
+  "logging": {
+    "mode": "basic"
+  },
+  "oauth": {
+    "useCeligoOauth": true
+  },
+  "permissionSets": [],
+  "policies": [],
+  "prompts": [],
+  "relativeURI": "/celigo-error-finder-mcp",
+  "resources": [],
+  "showInPublicRegistry": false,
+  "tools": [
+    {
+      "name": "list_flows_with_errors",
+      "_toolId": "000000000000000000000004",
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "disabled": false,
+      "overrides": {
+        "connections": [
+          {
+            "_id": "000000000000000000000001",
+            "_abstractId": "000000000000000000000001"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_flow_errors",
+      "_toolId": "000000000000000000000003",
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "disabled": false,
+      "overrides": {
+        "connections": [
+          {
+            "_id": "000000000000000000000001",
+            "_abstractId": "000000000000000000000001"
+          }
+        ]
+      }
+    }
+  ],
+  "upstreamMcpConnections": []
+}
