@@ -1,0 +1,20 @@
+{
+  "_id": "000000000000000000000009",
+  "name": "Error Finder List Integrations Export",
+  "adaptorType": "HTTPExport",
+  "type": "all",
+  "_connectionId": "000000000000000000000001",
+  "apiIdentifier": "e84c52cf9f",
+  "asynchronous": true,
+  "createdAt": "2026-12-10T15:12:08.899Z",
+  "description": "GET /integrations. Returns every integration in the environment (used to know which integrations to check for errors).",
+  "http": {
+    "formType": "http",
+    "isRest": false,
+    "method": "GET",
+    "relativeURI": "/integrations",
+    "sendAuthForFileDownloads": false
+  },
+  "isLookup": true,
+  "pageSize": 1000
+}
