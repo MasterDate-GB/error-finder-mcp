@@ -1,0 +1,88 @@
+{
+  "_id": "000000000000000000000004",
+  "name": "Error Finder List Flows with Errors Tool",
+  "_integrationId": "000000000000000000000002",
+  "createdAt": "2026-12-10T15:12:38.956Z",
+  "description": "Lists every flow in the Celigo environment that has open errors. Checks all integrations and returns, for each integration, its name and the flows that have open errors with the open error count (numError) and the time of the latest error (lastErrorAt). Integrations with no errors come back with an empty flowsWithErrors list. Use this first when asked for all errors, then call get_flow_errors for each flow to see what the errors say. Read-only. No input needed.",
+  "input": {
+    "schema": {
+      "type": "object"
+    },
+    "schemaMode": "json"
+  },
+  "output": {
+    "mappings": [
+      {
+        "buildArrayHelper": [
+          {
+            "extract": "$.integrations[*]"
+          }
+        ],
+        "dataType": "objectarray",
+        "generate": "integrations",
+        "status": "Active"
+      }
+    ],
+    "schema": {
+      "type": "object",
+      "properties": {
+        "integrations": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "schemaMode": "json"
+  },
+  "routers": [
+    {
+      "name": "Main",
+      "branches": [
+        {
+          "name": "List integrations, then error counts",
+          "nextRouterId": "outputRouter",
+          "pageProcessors": [
+            {
+              "type": "export",
+              "_exportId": "000000000000000000000009",
+              "responseMapping": {
+                "fields": [],
+                "lists": [
+                  {
+                    "fields": [
+                      {
+                        "extract": "data[*]._id",
+                        "generate": "integrationId"
+                      },
+                      {
+                        "extract": "data[*].name",
+                        "generate": "integrationName"
+                      }
+                    ],
+                    "generate": "integrations"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "export",
+              "_exportId": "000000000000000000000008",
+              "responseMapping": {
+                "fields": [
+                  {
+                    "extract": "data",
+                    "generate": "flowsWithErrors"
+                  }
+                ],
+                "lists": []
+              }
+            }
+          ]
+        }
+      ],
+      "id": "main"
+    }
+  ]
+}
