@@ -1,0 +1,51 @@
+{
+  "_id": "000000000000000000000008",
+  "name": "Error Finder Integration Error Counts Export",
+  "adaptorType": "HTTPExport",
+  "type": "all",
+  "_connectionId": "000000000000000000000001",
+  "apiIdentifier": "ef46e34bba",
+  "asynchronous": true,
+  "createdAt": "2026-12-10T15:12:11.179Z",
+  "description": "GET /integrations/{id}/errors for one integration. Keeps only flows with open errors (numError > 0).",
+  "filter": {
+    "type": "expression",
+    "expression": {
+      "rules": [
+        "greaterthan",
+        [
+          "number",
+          [
+            "extract",
+            "numError"
+          ]
+        ],
+        0
+      ],
+      "version": "1"
+    },
+    "rules": [
+      "greaterthan",
+      [
+        "number",
+        [
+          "extract",
+          "numError"
+        ]
+      ],
+      0
+    ],
+    "version": "1"
+  },
+  "http": {
+    "formType": "http",
+    "isRest": false,
+    "method": "GET",
+    "relativeURI": "/integrations/{{record.integrationId}}/errors",
+    "sendAuthForFileDownloads": false
+  },
+  "isLookup": true,
+  "oneToMany": true,
+  "pageSize": 1000,
+  "pathToMany": "integrations"
+}
