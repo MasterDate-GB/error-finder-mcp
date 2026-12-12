@@ -1,0 +1,6 @@
+# Written by celigo pull: LF text files on every platform; the manifest never auto-merges
+# (on a conflict take one side, then run `celigo pull`).
+*.json text eol=lf
+*.js text eol=lf
+*.md text eol=lf
+.celigo/manifest.json -diff linguist-generated merge=binary
