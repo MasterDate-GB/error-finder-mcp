@@ -1,0 +1,60 @@
+{
+  "_id": "000000000000000000000005",
+  "name": "Error Finder Step Errors Grouped Export",
+  "adaptorType": "HTTPExport",
+  "type": "all",
+  "_connectionId": "000000000000000000000001",
+  "apiIdentifier": "e3e210ae82",
+  "asynchronous": true,
+  "createdAt": "2026-12-10T15:12:15.952Z",
+  "description": "GET /flows/{flowId}/{stepId}/errors for each step that has open errors, grouped by error pattern (fingerprint) with counts and a sample message.",
+  "hooks": {
+    "preSavePage": {
+      "_scriptId": "00000000000000000000000a",
+      "function": "preSavePage"
+    }
+  },
+  "http": {
+    "formType": "http",
+    "isRest": false,
+    "method": "GET",
+    "relativeURI": "/flows/{{record._PARENT.flowId}}/{{record._expOrImpId}}/errors",
+    "response": {
+      "resourcePath": "errors"
+    },
+    "sendAuthForFileDownloads": false
+  },
+  "inputFilter": {
+    "type": "expression",
+    "expression": {
+      "rules": [
+        "greaterthan",
+        [
+          "number",
+          [
+            "extract",
+            "numError"
+          ]
+        ],
+        0
+      ],
+      "version": "1"
+    },
+    "rules": [
+      "greaterthan",
+      [
+        "number",
+        [
+          "extract",
+          "numError"
+        ]
+      ],
+      0
+    ],
+    "version": "1"
+  },
+  "isLookup": true,
+  "oneToMany": true,
+  "pageSize": 1000,
+  "pathToMany": "steps"
+}
